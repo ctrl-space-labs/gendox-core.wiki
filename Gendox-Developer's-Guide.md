@@ -9,18 +9,19 @@ Here are the key steps to set up and submit a Pull Request (PR). Use this as a c
 git clone https://github.com/<your_username>/gendox-core
 cd ./gendox-core
 ```
-2. Build and run the tests:
-```
-mvn clean test install
-```
 
-3. Create a new branch where your work for the issue will go, e.g.:
+2. Create a new branch where your work for the issue will go, e.g.:
 ```
 git checkout -b fix-123 main
 ```
 If an issue does not already exist, please [create it](https://github.com/ctrl-space-labs/gendox-core/issues). Trivial issues (e.g. typo fixes) do not require any issue to be created.
 
-4. Push your branch to your GitHub fork and make a pull request. Add the issue number with gh-NNNN in the pull request text. For example:
+3. Build and run the tests:
+```
+mvn clean test install
+```
+
+4. Push your branch to your GitHub fork and make a pull request. Add the issue number with pr-NNNN in the pull request text. For example:
 ```
 pr-12345: Fix a bug on Document update...
 ```
