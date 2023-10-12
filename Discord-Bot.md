@@ -15,7 +15,7 @@
 
 ## Step 2: Create a Bot User
 1. In your newly created application, go to the "Bot" tab.
-2. Click "Add Bot."
+2. Click "Add Bot" (in new versions it is omitted).
 3. Customize your bot's avatar and username if needed.
 4. Under the "Token" section, click "Copy" to copy your bot's token (keep this token secure).
 5. Set `PUBLIC BOT` as disable.
@@ -27,7 +27,16 @@
 ## Step 3: Invite Your Bot to a Server
 1. Under the "OAuth2" tab, in the "OAuth2 URL Generator" section, select the required bot permissions.
 2. Select bot as `scope`.
-3. Select Administrator for `bot permissions`.
+3. For `bot permissions` select : 
+ - Read Messages/View Channels
+ - Send Messages
+ - Embed Links
+ - Read Message History
+ - Use Slash Commands
+ - Use Embedded Activies
+ - Use Embedded Activities
+![image](https://github.com/ctrl-space-labs/gendox-core/assets/96373640/6c21acd8-855f-48ab-bf68-2fb46efa85c6)
+
 4. Copy the generated OAuth2 URL.
 5. Open the URL in your web browser and select a server to invite your bot.
 
