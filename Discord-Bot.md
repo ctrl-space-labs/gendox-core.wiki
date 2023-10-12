@@ -28,13 +28,14 @@
 1. Under the "OAuth2" tab, in the "OAuth2 URL Generator" section, select the required bot permissions.
 2. Select bot as `scope`.
 3. For `bot permissions` select : 
- - Read Messages/View Channels
- - Send Messages
- - Embed Links
- - Read Message History
- - Use Slash Commands
- - Use Embedded Activies
- - Use Embedded Activities
+  - Read Messages/View Channels
+  - Send Messages
+  - Embed Links
+  - Read Message History
+  - Use Slash Commands
+  - Use Embedded Activies
+  - Use Embedded Activities
+
 ![image](https://github.com/ctrl-space-labs/gendox-core/assets/96373640/6c21acd8-855f-48ab-bf68-2fb46efa85c6)
 
 4. Copy the generated OAuth2 URL.
