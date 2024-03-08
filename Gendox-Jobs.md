@@ -7,51 +7,42 @@ Gendox utilizes Spring Batch to manage its batch processing needs efficiently. T
 ## Workflow
 
 The following diagram illustrates the workflow of the Gendox batch processing system:
+Here are separate diagrams for the Splitter Job and the Training Job:
 
+### Splitter Job Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    JobLauncher->>SplitterJob: Launch Job
+    SplitterJob->>BatchExecutionRepository: Find Latest Completed Job
+    BatchExecutionRepository-->>SplitterJob: Latest Completed Job
+    SplitterJob->>DocumentService: Read Document Instances
+    DocumentService-->>SplitterJob: Document Instances
+    SplitterJob->>DocumentSplitterProcessor: Process Document Instances
+    DocumentSplitterProcessor-->>SplitterJob: Processed Document Sections
+    SplitterJob->>DocumentSplitterWriter: Write Document Sections
+    DocumentSplitterWriter-->>SplitterJob: Written Document Sections
+    SplitterJob-->>JobLauncher: Job Execution Complete
 ```
-    +-------------------+
-    |                   |
-    |    Job Launcher   |
-    |                   |
-    +--------+----------+
-             |
-             v
-    +-------------------+
-    |                   |
-    |   Splitter Job    |
-    |                   |
-    +--------+----------+
-             |
-             v
-    +-------------------+
-    |                   |
-    |   Training Job    |
-    |                   |
-    +-------------------+
+
+### Training Job Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    JobLauncher->>TrainingJob: Launch Job
+    TrainingJob->>BatchExecutionRepository: Find Latest Completed Job
+    BatchExecutionRepository-->>TrainingJob: Latest Completed Job
+    TrainingJob->>DocumentInstanceSectionReader: Read Document Sections
+    DocumentInstanceSectionReader-->>TrainingJob: Document Sections
+    TrainingJob->>DocumentInstanceSectionProcessor: Process Document Sections
+    DocumentInstanceSectionProcessor-->>TrainingJob: Processed Section Embeddings
+    TrainingJob->>DocumentSectionEmbeddingWriter: Write Section Embeddings
+    DocumentSectionEmbeddingWriter-->>TrainingJob: Written Section Embeddings
+    TrainingJob-->>JobLauncher: Job Execution Complete
 ```
-```
-    +-------------------+           +-------------------+
-    |                   |           |                   |
-    |    Job Launcher   |           |    Job Launcher   |
-    |                   |           |                   |
-    +--------+----------+           +--------+----------+
-             |                               |
-             v                               v
-    +-------------------+           +-------------------+
-    |                   |           |                   |
-    |   Splitter Job    |           |  Training Job     |
-    |                   |           |                   |
-    +--------+----------+           +--------+----------+
-             |                               |
-             v                               v
-    +-------------------+           +-------------------+
-    |                   |           |                   |
-    |  Document         |           | Document Instance |
-    |  Processing       |           | Section Processing|
-    |  Components       |           |  Components       |
-    |                   |           |                   |
-    +-------------------+           +-------------------+
-```
+
+These diagrams illustrate the sequential workflow of the Splitter Job and the Training Job separately, depicting the communication between components and repositories to complete their respective tasks.
+
 ## Splitter Job
 
 The `splitterJob` is responsible for splitting documents into sections for further processing. It follows a sequential workflow involving readers, processors, and writers.
